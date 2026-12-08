@@ -166,27 +166,6 @@ SQL_Query_exec("UPDATE users SET warned = 'yes' WHERE warned = 'no' AND id IN (S
 	autoinvites(14, 10, 100000, 1.05, 4, $maxinvites);
 	//END INVITES
 
-    //ORIGINAL OPTIMIZE TABLES
-    
-//    $res = SQL_Query_exec("SHOW TABLES");
-//   
-//    while ( $table = mysqli_fetch_row($res) )
-//    {
-//        SQL_Query_exec("OPTIMIZE TABLE `$table[0]`;");
-//    }
-
-	//NEW OPTIMIZE TABLES
-	    $res = SQL_Query_exec("SHOW TABLES");
-   
-    while ( $table = mysqli_fetch_row($res) )
-    {
-            // Get rid of overhead.
-            SQL_Query_exec("REPAIR TABLE `$table[0]`;");
-            // Analyze table for faster indexing.
-            SQL_Query_exec("ANALYZE TABLE `$table[0]`;");
-            // Optimize table to minimize thrashing.
-            SQL_Query_exec("OPTIMIZE TABLE `$table[0]`;");
-    }
 }
 
 ?>
